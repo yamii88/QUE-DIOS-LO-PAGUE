@@ -44,7 +44,7 @@ header {
   align-items: center;            /* centrado vertical */
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 1rem 2rem;
+  padding: 1.25rem 2rem;          /* mínimo 20px */
   background: linear-gradient(90deg, var(--violeta), var(--azul));
   color: white;
 }
@@ -59,6 +59,7 @@ header {
 nav ul {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1.5rem;
 }
 
@@ -82,7 +83,7 @@ input:focus-visible, textarea:focus-visible {
 main {
   display: flex;
   flex-direction: column;          /* bloques apilados */
-  gap: 3rem;                       /* espacio uniforme entre secciones */
+  gap: 1rem;                       /* espacio entre secciones (se suma al margin-bottom) */
   max-width: 1000px;
   margin: 2.5rem auto;
   padding: 0 1.5rem;
@@ -142,10 +143,10 @@ main {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1.25rem;
+  padding: 1.25rem;                /* 20px */
 }
 
-.card-simple { padding: 1.5rem; }
+.card-simple { padding: 1.5rem; }  /* 24px */
 .card h3 { color: var(--azul); }
 .card p  { color: var(--gris); }
 
@@ -154,6 +155,25 @@ main > section {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  margin-bottom: 2rem;             /* separa una sección de la siguiente */
+}
+
+/* Cuando la propia <section> es el hero o la grilla de tarjetas:
+   tiene que ir en fila, no en columna, o los hijos quedan con alto fijo (baches) */
+main > section.hero {
+  flex-direction: row;
+  gap: 2rem;
+}
+
+main > section.cards {
+  flex-direction: row;
+  gap: 1.5rem;
+}
+
+/* Título principal (h1) de las páginas internas, ej. FAQ */
+main > section > h1 {
+  font-size: 2.2rem;
+  color: var(--azul);
 }
 
 main > section > h2 {
@@ -176,15 +196,20 @@ main > section > h2 {
   flex-wrap: wrap;
   gap: 1rem;
   counter-reset: paso;
+  list-style: none;
+  padding: 0;                      /* sin sangría: alinea con el título */
+  margin: 0;
 }
 
 .pasos li {
-  flex: 1 1 220px;
-  padding: 1.25rem;
+  flex: 1 1 0;                     /* los 4 pasos reparten el ancho por igual */
+  min-width: 200px;                /* si no entran, bajan de línea parejos */
+  padding: 1.25rem;                /* 20px */
   border: 1px solid var(--borde);
   border-radius: 8px;
   background-color: white;
   counter-increment: paso;
+  list-style: none;                /* quita los números de afuera */
 }
 
 .pasos li::before {
@@ -223,7 +248,7 @@ figcaption {
 
 /* FAQ */
 details {
-  padding: 1rem 1.25rem;
+  padding: 1.25rem;                /* 20px en todos los lados */
   background-color: white;
   border: 1px solid var(--borde);
   border-radius: 8px;
@@ -274,5 +299,5 @@ footer a:hover { color: #ff7a93; }
 
 @media (max-width: 600px) {
   .hero-texto h1 { font-size: 2rem; }
-  header, footer { padding: 1rem; }
+  header, footer { padding: 1.25rem; }   /* mínimo 20px también en móvil */
 }
